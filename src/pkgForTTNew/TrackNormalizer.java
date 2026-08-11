@@ -19,18 +19,28 @@ public class TrackNormalizer
 {
     public static final String ORIGINAL_FILES_DIR = "original files before normalization";
 
+    // A file measuring within this many LUFS of the target is treated as
+    // already normalized -- matches the 0.1 LUFS precision already shown in
+    // the UI, so results that display as "on target" don't get re-encoded.
+    public static final double ALREADY_NORMALIZED_TOLERANCE_LUFS = 0.1;
+
     // finalLufs is measured from the actual written output, not derived from
     // targetLufs -- when clipped is true the hard-limiting step pulls the real
     // result slightly off target, so re-measuring is what keeps the LUFS column
     // (and any report built from it) honest about what's really on disk.
-    public record Result(File finalFile, boolean clipped, double originalLufs, double finalLufs, double appliedGainDb) {}
+    public record Result(File finalFile, boolean clipped, double originalLufs, double finalLufs, double appliedGainDb, boolean skipped) {}
 
     public static Result normalize(File sourceFile, double targetLufs) throws Exception
     {
-        backupOriginal(sourceFile);
-
         AudioData audio = AudioFileReader.read(sourceFile);
         double integrated = measureLufs(audio);
+
+        if (!Double.isInfinite(integrated) && !Double.isNaN(integrated)
+                && Math.abs(integrated - targetLufs) <= ALREADY_NORMALIZED_TOLERANCE_LUFS)
+            return new Result(sourceFile, false, integrated, integrated, 0.0, true);
+
+        backupOriginal(sourceFile);
+
         double gainDb = (Double.isInfinite(integrated) || Double.isNaN(integrated))
                 ? 0.0
                 : targetLufs - integrated;
@@ -46,7 +56,7 @@ public class TrackNormalizer
 
         double finalLufs = measureLufs(AudioFileReader.read(outFile));
 
-        return new Result(outFile, clipped, integrated, finalLufs, gainDb);
+        return new Result(outFile, clipped, integrated, finalLufs, gainDb, false);
     }
 
     /** Measures a file's current integrated LUFS without modifying it. */

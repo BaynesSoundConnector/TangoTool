@@ -7,7 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 **Tango Playlist Tool** - A Java Swing desktop application for managing and playing tango music. The application organizes music into a hierarchical structure of Tracks, Tandas (collections of tracks), and Playlists. Users can search, organize, and play music with drag-and-drop functionality between different tree views.
 
 **Language:** Java 17  
-**Build System:** Eclipse IDE (no Gradle/Maven)  
+**Build System:** Eclipse IDE or Maven\
 **UI Framework:** Swing  
 **Data Format:** XML (custom format for persistence)  
 **External Dependencies:** XStream (XML serialization), Apache Commons Text (string similarity)
@@ -23,7 +23,9 @@ TTNew/
 
 ## Build & Run
 
-**Compilation:** Eclipse IDE only — Project > Clean to rebuild. Java 17 (see `.settings/org.eclipse.jdt.core.prefs`). Classes output to `bin/pkgForTTNew/`.
+**Eclipse:** Project > Clean to rebuild. Java 17 (see `.settings/org.eclipse.jdt.core.prefs`). Classes output to `bin/pkgForTTNew/`.
+
+**Tests:** Run `mvn test` with JDK 17 from the repository root. Maven resolves the dependencies and runs both unit and integration tests in `test/`. The tests use temporary files and do not need a display, an audio device, or an existing music library.
 
 **Run:**
 ```

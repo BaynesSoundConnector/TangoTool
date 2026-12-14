@@ -1,5 +1,6 @@
 # Compiled output
 bin/
+/target/
 *.class
 
 # Eclipse build artifacts

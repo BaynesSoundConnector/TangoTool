@@ -1,8 +1,10 @@
 # Tango Playlist Tool
 
-A Java Swing desktop app for organizing and playing tango music for dancing. Music is organized as **tracks**, grouped into **tandas** (sets of typically 3-5 tracks), grouped into **playlists**. Search, drag and drop between the three panels, and play straight from the app.
+A Java Swing desktop app for DJs and organizers of Argentine tango dances (milongas). Music is organized the way a milonga plays it: individual **tracks** are grouped into **tandas**, and tandas are arranged into **playlists** (the evening's program).
 
-The window has three panels: a track table (left), a tanda tree (middle: Tango, Valse, Milonga, Other), and a playlist tree (right).
+A tanda is the set of pieces played for one turn of dancing, all of the same style and usually from the same orchestra and era. Convention is four pieces for a tango tanda, three for a milonga tanda, and three or four for a vals tanda (so "3-5" covers the range; the app doesn't enforce a size). Tandas are separated by a **cortina**, a short non-tango piece that signals the end of the turn. In the app a cortina is an ordinary track with style Cortina that you place in a tanda; the playlist tree shows it in magenta and the duplicate-track check ignores it, so the same cortina can be reused.
+
+The window has three panels: a track table (left), a tanda tree (middle, grouped by style: Tango, Valse, Milonga, Other), and a playlist tree (right). The app labels the waltz style "Valse"; in tango circles it is usually called *vals*. "Other" holds *otros ritmos* (e.g. swing, salsa, cumbia).
 
 ## Features
 

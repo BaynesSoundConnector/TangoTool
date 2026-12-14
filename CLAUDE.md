@@ -42,7 +42,7 @@ Entry point: `MainForTTNew.main()` creates the window and initializes all three 
 - Key fields: `uniqueId`, `fileName`, `relativePath`, `calculatedTime`, `inTandas` (list of tanda UIDs containing this track)
 
 **Tanda** (Tanda.java)
-- A collection of tracks (typically 3–5 for tango dancing); contains metadata: orchestra, description, source, style
+- A collection of tracks for one turn of dancing (conventionally 4 for tango, 3 for milonga, 3–4 for vals; size is not enforced); contains metadata: orchestra, description, source, style
 - Tracks stored as `ArrayList<Long>` of track UIDs; reordered via `moveTrack()`, `insertTrack()`, `deleteTrack()`
 - Change tracking via `bChanged` flag
 

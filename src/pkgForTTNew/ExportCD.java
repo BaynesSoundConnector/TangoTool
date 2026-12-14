@@ -12,10 +12,10 @@ public class ExportCD
 {
     public static boolean exportPlaylist(String musicBasePath, ArrayList<Track> tracks, String playlistName)
     {
-        String outputBase = musicBasePath+"\\playlists\\CDImages";
+        String outputBase = musicBasePath+"/playlists/CDImages";
         File bp = new File(outputBase);
         bp.mkdir();
-        String outputDirectory = musicBasePath + "\\playlists\\CDimages\\" + playlistName;
+        String outputDirectory = musicBasePath + "/playlists/CDimages/" + playlistName;
         int rc = JOptionPane.showConfirmDialog(null, "Create CD images for:" + playlistName + "?", "Query:",
                 JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
         if (rc == JOptionPane.NO_OPTION)
@@ -37,7 +37,7 @@ public class ExportCD
             fil.mkdir();
             int disk = 1;
             String outPath = fil.getPath();
-            File dir = new File(outPath + "\\" + "disk" + disk);
+            File dir = new File(outPath + "/" + "disk" + disk);
             dir.mkdir();
             float duration = 0l;
             int sequence = 1;
@@ -49,17 +49,17 @@ public class ExportCD
                 {
                     disk++;
                     Utilities.out("disk " + disk);
-                    dir = new File(outPath + "\\" + "disk" + disk);
+                    dir = new File(outPath + "/" + "disk" + disk);
                     dir.mkdir();
                     duration = 0l;
                     sequence = 1;
                 }
                 duration += track.calculatedTime;
                 Utilities.out("time:" + duration);
-                String fIn = musicBasePath + "\\" + track.relativePath + "\\" + track.fileName;
+                String fIn = musicBasePath + "/" + track.relativePath + "/" + track.fileName;
                 String nSeq = String.format("%02d", sequence);
-                String fOut = outPath + "\\" + "disk" + disk + "\\" + nSeq + " " + track.fileName;
-                //String fOut = outPath + "\\" + "disk" + disk + "\\" + nSeq + " " + track.orchestra + " - " + track.title
+                String fOut = outPath + "/" + "disk" + disk + "/" + nSeq + " " + track.fileName;
+                //String fOut = outPath + "/" + "disk" + disk + "/" + nSeq + " " + track.orchestra + " - " + track.title
                         //+ track.suffix;
                 copyFile(fIn, fOut);
                 sequence++;

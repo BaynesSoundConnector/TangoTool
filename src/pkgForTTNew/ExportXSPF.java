@@ -42,8 +42,13 @@ public class ExportXSPF
                 Track tt = it.next();
                 sb.append("<track>\n");
                 sb.append("<location>");
-                sb.append("file:///" + musicBasePath+"\\");
-                sb.append(translate1(tt.relativePath, map1));
+                // Windows paths ("C:\...") need three slashes; POSIX paths already start with one.
+                String base = musicBasePath.replace('\\', '/');
+                sb.append(base.startsWith("/") ? "file://" : "file:///");
+                sb.append(base);
+                if (!base.endsWith("/"))
+                    sb.append("/");
+                sb.append(translate1(tt.relativePath.replace('\\', '/'), map1));
                 sb.append("/");
                 String nm = translate1(tt.fileName, map1);
                 if (!nm.matches("\\A\\p{ASCII}*\\z"))

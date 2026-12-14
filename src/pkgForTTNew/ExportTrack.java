@@ -10,7 +10,7 @@ public class ExportTrack
 {
     public static boolean exportTrack(Track track, String musicBasePath, String exportDirectory)
     {
-        String sourcePath = musicBasePath + "\\" + track.relativePath + "\\" + track.fileName;
+        String sourcePath = musicBasePath + "/" + track.relativePath + "/" + track.fileName;
         File sourceFile = new File(sourcePath);
         if (!sourceFile.exists())
         {

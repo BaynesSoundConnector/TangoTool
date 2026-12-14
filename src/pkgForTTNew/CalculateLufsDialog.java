@@ -92,7 +92,7 @@ public class CalculateLufsDialog extends JDialog
                         break;
                     try
                     {
-                        File f = new File(mMusicBasePath + "\\" + t.relativePath + "\\" + t.fileName);
+                        File f = new File(mMusicBasePath + "/" + t.relativePath + "/" + t.fileName);
                         t.measuredLufs = TrackNormalizer.measureLufs(f);
                         measured++;
                     }

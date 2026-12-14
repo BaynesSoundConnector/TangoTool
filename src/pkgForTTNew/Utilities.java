@@ -267,7 +267,7 @@ public class Utilities
         ArrayList<Track> badTracks = new ArrayList<Track>();
         for (Track track : trackTableModel.mTracks)
         {
-            File file = new File(musicBasePath + "\\" + track.relativePath + "\\" + track.fileName);
+            File file = new File(musicBasePath + "/" + track.relativePath + "/" + track.fileName);
             if (!file.exists())
             {
                 badTracks.add(track);
@@ -358,7 +358,7 @@ public class Utilities
             JOptionPane.showMessageDialog(null, msg);
             return null;
         }
-        String waveFileName = musicBasePath + "\\" + track.relativePath + "\\" + track.fileName;
+        String waveFileName = musicBasePath + "/" + track.relativePath + "/" + track.fileName;
         File file = new File(waveFileName);
         if (!file.exists())
         {
@@ -383,7 +383,7 @@ public class Utilities
 
     public static String findFile(String musicBasePath, String subDir, String fileName)
     {
-        String dir = musicBasePath + "\\" + subDir;
+        String dir = musicBasePath + "/" + subDir;
         File fDir = new File(dir);
         File[] files = fDir.listFiles();
         if (files == null)

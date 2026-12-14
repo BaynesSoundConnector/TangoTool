@@ -61,7 +61,7 @@ public class TrackDetailDialog extends JDialog implements ActionListener, Docume
         bCreate = false;
         JPanel mainPanel = setup();
         mTrack = track;
-        mSourceFile = new File(musicBasePath + "\\" + track.relativePath + "\\" + track.fileName);
+        mSourceFile = new File(musicBasePath + "/" + track.relativePath + "/" + track.fileName);
         createPanel(mainPanel);
         finalizeSize();
     }

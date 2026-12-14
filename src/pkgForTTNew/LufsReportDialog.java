@@ -110,7 +110,7 @@ public class LufsReportDialog extends JDialog
                 {
                     try
                     {
-                        File f = new File(mMusicBasePath + "\\" + t.relativePath + "\\" + t.fileName);
+                        File f = new File(mMusicBasePath + "/" + t.relativePath + "/" + t.fileName);
                         t.measuredLufs = TrackNormalizer.measureLufs(f);
                         bChanged = true;
                     }
@@ -186,7 +186,7 @@ public class LufsReportDialog extends JDialog
                 {
                     try
                     {
-                        File f = new File(mMusicBasePath + "\\" + t.relativePath + "\\" + t.fileName);
+                        File f = new File(mMusicBasePath + "/" + t.relativePath + "/" + t.fileName);
                         TrackNormalizer.Result result = TrackNormalizer.normalize(f, targetLufs);
                         t.fileName = result.finalFile().getName();
                         String ext = AddFolderDialog.getFileExtension(t.fileName).toLowerCase();

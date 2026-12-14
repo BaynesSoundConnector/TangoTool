@@ -1,5 +1,6 @@
 package pkgForTTNew;
 
+import java.io.File;
 import java.io.FileInputStream;
 import java.io.InputStream;
 import java.util.ArrayDeque;
@@ -132,7 +133,8 @@ public class TrackReader
                 currentTrack.album = text;
                 break;
             case "relativePath":
-                currentTrack.relativePath = text;
+                // Data written on Windows uses '\' separators.
+                currentTrack.relativePath = File.separatorChar == '/' ? text.replace('\\', '/') : text;
                 break;
             case "fileName":
                 currentTrack.fileName = text;

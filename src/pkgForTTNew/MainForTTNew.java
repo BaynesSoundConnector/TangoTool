@@ -924,11 +924,16 @@ public class MainForTTNew extends JFrame implements ActionListener, MouseListene
         {
             String configFile = getConfigFileName();
             File file = new File(configFile);
+            file.getParentFile().mkdirs();
             if (!file.exists())
             {
+                // First run: the split panes don't exist yet, so seed defaults
+                // instead of capturing live divider positions.
+                currentState.put("MusicBasePath", getDefaultMusicBasePath());
+                currentState.put("leftDivider", DEFAULT_LEFT_DIVIDER);
+                currentState.put("rightDivider", DEFAULT_RIGHT_DIVIDER);
                 file = saveState();
             }
-            file.getParentFile().mkdirs();
             BufferedReader br = new BufferedReader(new FileReader(configFile));
             while (br.ready())
             {
@@ -947,7 +952,19 @@ public class MainForTTNew extends JFrame implements ActionListener, MouseListene
             // TODO Auto-generated catch block
             e.printStackTrace();
         }
+        currentState.putIfAbsent("MusicBasePath", getDefaultMusicBasePath());
+        currentState.putIfAbsent("leftDivider", DEFAULT_LEFT_DIVIDER);
+        currentState.putIfAbsent("rightDivider", DEFAULT_RIGHT_DIVIDER);
+        new File(currentState.get("MusicBasePath")).mkdirs();
         // currentDataFilePath.getText();
+    }
+
+    private static final String DEFAULT_LEFT_DIVIDER = "500";
+    private static final String DEFAULT_RIGHT_DIVIDER = "900";
+
+    private static String getDefaultMusicBasePath()
+    {
+        return new File(System.getProperty("user.home"), "Music" + File.separator + "Tango").getPath();
     }
 
     private File saveState()
@@ -955,15 +972,16 @@ public class MainForTTNew extends JFrame implements ActionListener, MouseListene
         out("saveState()");
         try
         {
-            int leftDivider = leftSplitPane.getDividerLocation();
-            int rightDivider = rightSplitPane.getDividerLocation();
             String configFile = getConfigFileName();
             File file = new File(configFile);
             file.getParentFile().mkdirs();
             BufferedWriter bw;
             bw = new BufferedWriter(new FileWriter(configFile));
-            currentState.put("leftDivider", new String(leftDivider + ""));
-            currentState.put("rightDivider", new String(rightDivider + ""));
+            if (leftSplitPane != null && rightSplitPane != null)
+            {
+                currentState.put("leftDivider", Integer.toString(leftSplitPane.getDividerLocation()));
+                currentState.put("rightDivider", Integer.toString(rightSplitPane.getDividerLocation()));
+            }
             Set<String> ss = currentState.keySet();
             Iterator<String> it = ss.iterator();
             while (it.hasNext())
@@ -983,11 +1001,22 @@ public class MainForTTNew extends JFrame implements ActionListener, MouseListene
         return null;
     }
 
+    // %APPDATA% on Windows; $XDG_CONFIG_HOME or ~/.config elsewhere.
     private String getWorkingDirectory()
     {
-        Map<String, String> env = System.getenv();
-        String appData = env.get("APPDATA");
-        return appData + "\\TangoToolNew";
+        String appData = System.getenv("APPDATA");
+        File base;
+        if (appData != null && !appData.isEmpty())
+        {
+            base = new File(appData);
+        }
+        else
+        {
+            String xdg = System.getenv("XDG_CONFIG_HOME");
+            base = (xdg != null && !xdg.isEmpty()) ? new File(xdg)
+                    : new File(System.getProperty("user.home"), ".config");
+        }
+        return new File(base, "TangoToolNew").getPath();
     }
 
     private void environmentVariables()
@@ -1031,9 +1060,7 @@ public class MainForTTNew extends JFrame implements ActionListener, MouseListene
 
     private String getConfigFileName()
     {
-        Map<String, String> env = System.getenv();
-        String appData = env.get("APPDATA");
-        return appData + "\\TangoToolNew\\config.txt";
+        return new File(getWorkingDirectory(), "config.txt").getPath();
     }
 
     @Override
@@ -1094,7 +1121,7 @@ public class MainForTTNew extends JFrame implements ActionListener, MouseListene
                 JOptionPane.showMessageDialog(null, "Tracks.xml backup failed, data not saved:");
                 return;
             }
-            String fno = mMusicBasePath + "\\" + "tracks.xml";
+            String fno = mMusicBasePath + "/" + "tracks.xml";
             if (!mTrackTableModel.writeNew(fno))
             {
                 JOptionPane.showMessageDialog(null,
@@ -1124,7 +1151,7 @@ public class MainForTTNew extends JFrame implements ActionListener, MouseListene
     // file at all unless the new content is complete.
     private void writeDatabaseXmlAtomically() throws IOException
     {
-        File target = new File(mMusicBasePath + "\\" + "database.xml");
+        File target = new File(mMusicBasePath + "/" + "database.xml");
         File tempFile = File.createTempFile("database-", ".xml.tmp", target.getAbsoluteFile().getParentFile());
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(tempFile)))
         {

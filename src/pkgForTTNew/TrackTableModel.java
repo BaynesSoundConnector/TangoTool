@@ -94,7 +94,7 @@ public class TrackTableModel extends AbstractTableModel
         int invalidDirectories = 0;
         for (Track track : tracks)
         {
-            File file = new File(musicBasePath + "\\" + track.relativePath);
+            File file = new File(musicBasePath + "/" + track.relativePath);
             if (file.exists())
                 continue;
             String newDir = Utilities.findDirectory(musicBasePath, track.relativePath);
@@ -122,7 +122,7 @@ public class TrackTableModel extends AbstractTableModel
         boolean reportbutdontchange = false;
         for (Track track : tracks)
         {
-            File file = new File(musicBasePath + "\\" + track.relativePath + "\\" + track.fileName);
+            File file = new File(musicBasePath + "/" + track.relativePath + "/" + track.fileName);
             if (!file.exists())
             {
                 Utilities.out("File:" + file.getPath() + " doesn't exist");

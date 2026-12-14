@@ -181,8 +181,10 @@ Entry point: `MainForTTNew.main()` creates the window and initializes all three 
 
 ## Configuration & Persistence
 
-**Config File:** `%APPDATA%\TangoToolNew\config.txt` — tab-separated key/value pairs
+**Config File:** `%APPDATA%\TangoToolNew\config.txt` on Windows; `$XDG_CONFIG_HOME/TangoToolNew/config.txt` (default `~/.config/TangoToolNew/config.txt`) elsewhere — tab-separated key/value pairs
 - Keys: `MusicBasePath`, `leftDivider`, `rightDivider`
+- First run creates the file with defaults (`MusicBasePath` = `~/Music/Tango`)
+- File paths are built with `/` (valid on Windows too); `relativePath` values written by Windows (`\`) are normalized to `/` when read on non-Windows systems
 
 **Data Files** (in music base directory):
 - `database.xml` — tandas and playlists (XStream format); also contains tracks in legacy format

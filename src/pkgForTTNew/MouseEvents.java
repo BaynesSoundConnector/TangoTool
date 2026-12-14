@@ -236,7 +236,7 @@ public class MouseEvents
                     ArrayList<Track> tracks = buildTrackList(playlist);
                     if (ExportCD.exportPlaylist(mMusicBasePath, tracks, playlist.name))
                     {
-                        Utilities.msg("Exported CD images to: "+mMusicBasePath+"\\playlists\\CDImages\\"+playlist.name);
+                        Utilities.msg("Exported CD images to: "+mMusicBasePath+"/playlists/CDImages/"+playlist.name);
                     }
                 }
                 else if (selectedValue.equals("Export to Text"))
@@ -245,7 +245,7 @@ public class MouseEvents
                 }
                 else if (selectedValue.equals("Export to XSPF Playlist"))
                 {
-                    String outputFileName = "\\playlists\\"+playlist.name+".xspf";
+                    String outputFileName = "/playlists/"+playlist.name+".xspf";
                     ArrayList<Track> tracks = buildTrackList(playlist);
                     if (ExportXSPF.convertToXSPF(tracks, outputFileName, mMusicBasePath))
                         Utilities.msg("Created playlist: "+mMusicBasePath+outputFileName);

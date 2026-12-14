@@ -26,7 +26,7 @@ public class Player implements PropertyChangeListener
 	public void playATrack(Track track)
 	{
 		trackBeingPlayed = track;
-		String waveFileName = musicBasePath + "tango\\music\\" + track.relativePath + "\\" + track.fileName;
+		String waveFileName = musicBasePath + "tango/music/" + track.relativePath + "/" + track.fileName;
 		PlayThread thread = new PlayThread();
 		thread.addPropertyChangeListener(this);
 		thread.execute();
@@ -39,7 +39,7 @@ public class Player implements PropertyChangeListener
 		public String doInBackground()
 		{
 			// Thread.currentThread().sleep(4000);
-			String waveFileName = musicBasePath + "tango\\music\\" + trackBeingPlayed.relativePath + "\\"
+			String waveFileName = musicBasePath + "tango/music/" + trackBeingPlayed.relativePath + "/"
 					+ trackBeingPlayed.fileName;
 			
 			playFile(waveFileName);
